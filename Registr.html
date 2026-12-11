@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 420px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #222;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #message {
+      margin-top: 12px;
+      padding: 10px;
+      display: none;
+    }
+
+    .success {
+      background: #dff5e1;
+      color: #1c6b31;
+      border: 1px solid #b7e2c0;
+    }
+
+    .error {
+      background: #fdecec;
+      color: #a33333;
+      border: 1px solid #f5c6c6;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Регистрация</h1>
+
+  <form id="register-form" novalidate>
+    <input id="fio" type="text" placeholder="ФИО">
+    <input id="email" type="email" placeholder="Email">
+    <input id="phone" type="tel" placeholder="Телефон">
+    <input id="password" type="password" placeholder="Пароль">
+    <input id="password2" type="password" placeholder="Повторите пароль">
+
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+
+  <div id="message"></div>
+
+  <script>
+    const form = document.getElementById("register-form");
+    const message = document.getElementById("message");
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = type;
+      message.style.display = "block";
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const fio = document.getElementById("fio").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const password = document.getElementById("password").value;
+      const password2 = document.getElementById("password2").value;
+
+      if (!fio || !email || !phone || !password || !password2) {
+        showMessage("Заполни все поля.", "error");
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showMessage("Введи корректный email.", "error");
+        return;
+      }
+
+      const phoneRegex = /^[+0-9()\-\s]{7,20}$/;
+      if (!phoneRegex.test(phone)) {
+        showMessage("Введи корректный телефон.", "error");
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage("Пароль должен быть минимум 6 символов.", "error");
+        return;
+      }
+
+      if (password !== password2) {
+        showMessage("Пароли не совпадают.", "error");
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+
+      const userExists = users.some(user => user.email.toLowerCase() === email.toLowerCase());
+
+      if (userExists) {
+        showMessage("Пользователь с таким email уже существует.", "error");
+        return;
+      }
+
+      users.push({
+        fio,
+        email,
+        phone,
+        password,
+        createdAt: new Date().toISOString()
+      });
+
+      localStorage.setItem("users", JSON.stringify(users));
+
+      // Сохраняем текущего пользователя, чтобы потом можно было показать его имя на другой странице
+      localStorage.setItem("currentUser", JSON.stringify({
+        fio,
+        email,
+        phone
+      }));
+
+      showMessage("Регистрация успешна. Переходим...", "success");
+
+      // ВОТ СЮДА вставь имя своего HTML-файла
+      setTimeout(function () {
+        window.location.href = "index.html";
+      }, 800);
+    });
+  </script>
+
+</body>
+</html>

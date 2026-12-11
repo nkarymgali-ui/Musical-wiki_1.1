@@ -1,0 +1,310 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #1a1a2e;
+    min-height: 100vh;
+    font-family: "IBM Plex Mono", monospace;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #262258;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 10px 40px;
+    font-size: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    animation: slideDown 0.7s ease both;
+}
+
+.aline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dd {
+    color: white;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 20px;
+}
+
+.logog,
+.logof {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.logog:hover,
+.logof:hover {
+    transform: rotate(360deg);
+}
+
+.about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 40px;
+}
+
+.about-link,
+.footer-link {
+    position: relative;
+    color: #0cb2ff;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+
+.about-link::after,
+.footer-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: #0cb2ff;
+    transition: width 0.4s ease;
+}
+
+.about-link:hover,
+.footer-link:hover {
+    color: #ff3c3c;
+}
+
+.about-link:hover::after,
+.footer-link:hover::after {
+    width: 100%;
+}
+
+main {
+    padding: 30px 20px;
+}
+
+article {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.other {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 91, 91, 0.25);
+    border-radius: 16px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    animation: rise 0.8s ease both;
+}
+
+.other:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.other:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 91, 91, 0.8);
+    box-shadow: 0 10px 35px rgba(255, 91, 91, 0.25);
+}
+
+.f {
+    flex: 1;
+    text-align: left;
+}
+
+h2 {
+    position: relative;
+    display: inline-block;
+    color: rgb(198, 198, 198);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 30px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    transition: color 0.4s;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    margin-top: 6px;
+    background: #ff5b5b;
+    transition: width 0.5s ease;
+}
+
+.other:hover h2 {
+    color: #fff;
+}
+
+.other:hover h2::after {
+    width: 100%;
+}
+
+p {
+    color: white;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+
+.f a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #5bbdff;
+    text-decoration: none;
+    background: linear-gradient(#ff5b5b, #ff5b5b) no-repeat left bottom / 0 2px;
+    transition: background-size 0.4s ease, color 0.3s;
+}
+
+.f a:hover {
+    color: aqua;
+    background-size: 100% 2px;
+    background-image: linear-gradient(aqua, aqua);
+}
+
+.fodo {
+    flex: 0 0 400px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.other:hover .img {
+    transform: scale(1.08);
+
+}
+
+
+.footer {
+    background-color: #262258;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px 20px;
+    padding: 20px 40px;
+    font-size: 20px;
+}
+
+.footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 40px;
+}
+
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(50px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* в современных браузерах карточки появляются именно при скролле */
+@supports (animation-timeline: view()) {
+    .other {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 50%;
+    }
+}
+
+/* если у человека отключены анимации в системе */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- ПЛАНШЕТ ---------- */
+@media (max-width: 900px) {
+    .header,
+    .footer {
+        padding: 10px 20px;
+    }
+
+    .fodo {
+        flex-basis: 300px;
+    }
+}
+
+/* ---------- ТЕЛЕФОН ---------- */
+@media (max-width: 700px) {
+    .header,
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about,
+    .footer nav {
+        justify-content: center;
+        gap: 10px 20px;
+    }
+
+    main {
+        padding: 15px 10px;
+    }
+
+    .other,
+    .other:nth-child(even) {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    /* картинка сверху, текст снизу */
+    .fodo {
+        order: -1;
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .img {
+        height: 220px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+}
